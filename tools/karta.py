@@ -10,6 +10,9 @@ Použití:
   karta.py zmeny --od REVIZE
       seznam přidaných, změněných a odebraných aplikací od REVIZE (git),
       v Markdownu pro poznámky k vydání
+  karta.py web --vystup build/web
+      stránka pro GitHub Pages: web/ + data.js s obsahem karty a zip
+      každé aplikace (k doplnění na kartu)
 
 Struktura apps/:
   apps/_HLAVNI/<aplikace>/   kategorie „Hlavní“ = soubory přímo v MENU
@@ -23,6 +26,7 @@ Struktura apps/:
 Jen standardní knihovna Pythonu (běží v GitHub Actions bez instalace).
 """
 import argparse
+import json
 import os
 import re
 import shutil
@@ -281,7 +285,8 @@ class Kategorie:
 def nacti_vse():
     chyby = Chyby()
     kategorie = []
-    for p in sorted(os.listdir(APPS)):
+    # „Hlavní“ (soubory přímo v MENU) je v nabídce první, ostatní podle jména
+    for p in sorted(os.listdir(APPS), key=lambda p: (p != HLAVNI, p)):
         plna = os.path.join(APPS, p)
         if os.path.isdir(plna):
             k = Kategorie(p)
@@ -334,6 +339,33 @@ def zapis(cesta, data):
         f.write(data)
 
 
+def soubory_aplikace(a):
+    """Soubory aplikace na kartě: (cesta na kartě, data)."""
+    cil = a.kat.adresar() + '/'
+    out = [(cil + a.program, open(os.path.join(a.cesta, a.program), 'rb').read()),
+           (cil + os.path.splitext(a.program)[0] + '.INI', a.ini)]
+    for s in a.dalsi:
+        out.append((cil + s, open(os.path.join(a.cesta, s), 'rb').read()))
+    for d in a.data:
+        for koren, adresare, soubory in os.walk(os.path.join(a.cesta, d)):
+            adresare.sort()
+            for s in sorted(soubory):
+                plna = os.path.join(koren, s)
+                rel = os.path.relpath(plna, a.cesta).replace(os.sep, '/')
+                out.append((cil + rel, open(plna, 'rb').read()))
+    return out
+
+
+def zip_zapis(cesta, polozky):
+    """Zip s pevným časem souborů, ať stejný obsah dá stejný archiv."""
+    with zipfile.ZipFile(cesta, 'w', zipfile.ZIP_DEFLATED) as z:
+        for jmeno, data in polozky:
+            info = zipfile.ZipInfo(jmeno, (2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, data)
+
+
 def sestav(kategorie, boot, vystup):
     karta = os.path.join(vystup, 'karta')
     shutil.rmtree(karta, ignore_errors=True)
@@ -346,20 +378,15 @@ def sestav(kategorie, boot, vystup):
     for k in kategorie:
         if not k.aplikace:
             continue
-        cil = os.path.join(karta, k.adresar())
-        os.makedirs(cil, exist_ok=True)
+        os.makedirs(os.path.join(karta, k.adresar()), exist_ok=True)
         if not k.hlavni:
             zapis(os.path.join(karta, 'MENU', k.slozka + '.INI'),
                   encode(k.nazev) + b'\r\n')
         obsah.append('')
         obsah.append('%s (%s)' % (k.nazev, k.adresar()))
         for a in k.aplikace:
-            shutil.copyfile(os.path.join(a.cesta, a.program), os.path.join(cil, a.program))
-            zapis(os.path.join(cil, os.path.splitext(a.program)[0] + '.INI'), a.ini)
-            for s in a.dalsi:
-                shutil.copyfile(os.path.join(a.cesta, s), os.path.join(cil, s))
-            for d in a.data:
-                shutil.copytree(os.path.join(a.cesta, d), os.path.join(cil, d))
+            for jmeno, data in soubory_aplikace(a):
+                zapis(os.path.join(karta, jmeno), data)
             obsah.append('  %-12s %s' % (a.program, a.nazev))
     ctimne = [
         'Karta OndraSD Boot',
@@ -382,21 +409,65 @@ def sestav(kategorie, boot, vystup):
         'Zdroje a přidávání aplikací: https://github.com/72ka/OndraSD_Boot',
     ]
     zapis(os.path.join(karta, 'CTIMNE.TXT'), '\r\n'.join(ctimne).encode('utf-8') + b'\r\n')
-    # zip s pevným časem souborů, ať stejný obsah dá stejný archiv
+    polozky = []
+    for koren, adresare, soubory in os.walk(karta):
+        adresare.sort()
+        for s in sorted(soubory):
+            plna = os.path.join(koren, s)
+            polozky.append((os.path.relpath(plna, karta).replace(os.sep, '/'),
+                            open(plna, 'rb').read()))
     zipcesta = os.path.join(vystup, 'OndraSD_Boot.zip')
-    with zipfile.ZipFile(zipcesta, 'w', zipfile.ZIP_DEFLATED) as z:
-        for koren, adresare, soubory in os.walk(karta):
-            adresare.sort()
-            for s in sorted(soubory):
-                plna = os.path.join(koren, s)
-                info = zipfile.ZipInfo(os.path.relpath(plna, karta).replace(os.sep, '/'),
-                                       (2026, 1, 1, 0, 0, 0))
-                info.compress_type = zipfile.ZIP_DEFLATED
-                info.external_attr = 0o644 << 16
-                z.writestr(info, open(plna, 'rb').read())
+    zip_zapis(zipcesta, polozky)
     pocet = sum(len(k.aplikace) for k in kategorie)
     print('karta: %s, %d aplikací, %s (%d B)'
           % (karta, pocet, zipcesta, os.path.getsize(zipcesta)))
+
+
+def web(kategorie, vystup):
+    """Stránka GitHub Pages: web/ + data.js (obsah karty) + zip každé aplikace."""
+    shutil.rmtree(vystup, ignore_errors=True)
+    shutil.copytree(os.path.join(KOREN, 'web'), vystup)
+    os.makedirs(os.path.join(vystup, 'aplikace'))
+    repo = os.environ.get('GITHUB_REPOSITORY', '72ka/OndraSD_Boot')
+    try:
+        commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=KOREN,
+                                capture_output=True, text=True, check=True).stdout.strip()
+        datum = subprocess.run(['git', 'log', '-1', '--format=%cs'], cwd=KOREN,
+                               capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        commit, datum = '', ''
+    verze = re.search(r'VERZE\s+"([^"]*)"',
+                      open(os.path.join(KOREN, 'boot', 'verze.inc'), encoding='utf-8').read())
+    data = {'repo': repo, 'commit': commit, 'datum': datum,
+            'verze': verze.group(1) if verze else '', 'kategorie': []}
+    for k in kategorie:
+        if not k.aplikace:
+            continue
+        kat = {'nazev': k.nazev, 'adresar': k.adresar(), 'aplikace': []}
+        # pořadí jako v nabídce: podle jména souboru FAT (8 znaků + přípona)
+        for a in sorted(k.aplikace, key=lambda a: '%-8s%s' % os.path.splitext(a.program)):
+            soubory = soubory_aplikace(a)
+            zipjm = '%s-%s.zip' % (k.slozka.strip('_'), os.path.splitext(a.program)[0])
+            # s názvem kategorie, kdyby na kartě ještě nebyla
+            kat_ini = [] if k.hlavni else [('MENU/%s.INI' % k.slozka, encode(k.nazev) + b'\r\n')]
+            zip_zapis(os.path.join(vystup, 'aplikace', zipjm), kat_ini + soubory)
+            dat = []
+            for d in a.data:
+                dsoub = [s for s in soubory if s[0].startswith('%s/%s/' % (k.adresar(), d))]
+                dat.append({'adresar': d, 'souboru': len(dsoub),
+                            'velikost': sum(len(s[1]) for s in dsoub)})
+            kat['aplikace'].append({
+                'soubor': a.program, 'nazev': a.nazev, 'popis': a.popis,
+                'velikost': os.path.getsize(os.path.join(a.cesta, a.program)),
+                'data': dat, 'dalsi': len(a.dalsi), 'zip': 'aplikace/' + zipjm,
+                'zipvelikost': os.path.getsize(os.path.join(vystup, 'aplikace', zipjm)),
+                'slozka': os.path.relpath(a.cesta, KOREN).replace(os.sep, '/')})
+        data['kategorie'].append(kat)
+    with open(os.path.join(vystup, 'data.js'), 'w', encoding='utf-8') as f:
+        f.write('// Obsah karty (vygenerováno tools/karta.py web)\nconst KARTA = ')
+        f.write(json.dumps(data, ensure_ascii=False, indent=1))
+        f.write(';\n')
+    print('web: %s, %d aplikací' % (vystup, sum(len(k['aplikace']) for k in data['kategorie'])))
 
 
 def zmeny(od):
@@ -454,13 +525,15 @@ def main():
     s.add_argument('--souhrn')
     z = sub.add_parser('zmeny')
     z.add_argument('--od', required=True)
+    w = sub.add_parser('web')
+    w.add_argument('--vystup', required=True)
     arg = ap.parse_args()
     if arg.prikaz == 'zmeny':
         zmeny(arg.od)
         return
     kategorie, chyby = nacti_vse()
     vypis(chyby)
-    if arg.souhrn:
+    if getattr(arg, "souhrn", None):
         with open(arg.souhrn, 'a', encoding='utf-8') as f:
             f.write(souhrn(kategorie, chyby))
     if chyby.seznam:
@@ -471,6 +544,8 @@ def main():
           % (len([k for k in kategorie if k.aplikace]), pocet))
     if arg.prikaz == 'sestav':
         sestav(kategorie, arg.boot, arg.vystup)
+    elif arg.prikaz == 'web':
+        web(kategorie, arg.vystup)
 
 
 if __name__ == '__main__':

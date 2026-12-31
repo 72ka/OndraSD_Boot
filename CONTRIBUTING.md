@@ -19,7 +19,11 @@ bude aplikace v nabídce vypadat, včetně zalomení popisu v panelu INFO.
 V artefaktu **OndraSD_Boot-nahled** je celý obsah karty k vyzkoušení
 (v emulátoru JOndra s OndraSD nebo na skutečné Ondře).
 
-Po sloučení vznikne automaticky nové vydání karty.
+V artefaktu **web-nahled** je stránka s nabídkou, jak ji uvidí návštěvníci
+webu (otevřete `index.html`).
+
+Po sloučení vznikne automaticky nové vydání karty a aplikace se objeví na
+webu.
 
 ## Složka aplikace
 

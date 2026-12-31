@@ -25,3 +25,13 @@ jobs:
           name: OndraSD_Boot-nahled
           path: build/karta/
           retention-days: 30
+
+      - name: Sestavení stránky
+        run: python3 tools/karta.py web --vystup build/web
+
+      - name: Náhled stránky
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-nahled
+          path: build/web/
+          retention-days: 30

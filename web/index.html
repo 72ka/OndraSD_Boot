@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OndraSD Boot</title>
+<meta name="description" content="Kompletní SD karta pro Tesla Ondra s modulem OndraSD: boot z karty, nabídka programů a sbírka her, programů, dem a diskmagů.">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+<header class="hlavicka">
+  <div class="obal hlavicka-obsah">
+    <a class="logo" href="#">OndraSD Boot</a>
+    <nav>
+      <a href="#prohlizet">Prohlížet</a>
+      <a href="#pouziti">Jak na to</a>
+      <a href="#seznam">Seznam</a>
+      <a href="#pridat">Přidat aplikaci</a>
+      <a class="gh" href="#" id="odkaz-repo">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="uvod obal">
+    <div>
+      <h1>Celá SD karta pro Ondru, připravená ke stažení</h1>
+      <p class="perex">Boot z karty hned po zapnutí, nabídka programů rozdělená do
+        kategorií a sbírka her, programů, dem a diskmagů pro počítač
+        <strong>Tesla Ondra</strong> s modulem <strong>OndraSD</strong>.
+        Stačí rozbalit na kartu.</p>
+      <div class="akce">
+        <a class="tlacitko hlavni" id="odkaz-zip" href="#">Stáhnout kartu (zip)</a>
+        <a class="tlacitko" href="#pouziti">Jak kartu použít</a>
+      </div>
+      <p class="meta" id="meta"></p>
+    </div>
+  </section>
+
+  <section id="prohlizet" class="obal">
+    <h2>Prohlížet jako na Ondře</h2>
+    <p class="pozn">Takhle vypadá nabídka na skutečné Ondře, kreslená fontem její ROM.
+      Klikněte na obrazovku a ovládejte ji šipkami jako na klávesnici Ondry,
+      nebo použijte tlačítka pod ní. Enter ukáže podrobnosti a stažení.</p>
+    <div class="prohlizec">
+      <div class="monitor-sloupec">
+        <div class="monitor">
+          <canvas id="obrazovka" width="320" height="256" tabindex="0"
+                  aria-label="Nabídka OndraSD Boot, ovládání šipkami"></canvas>
+        </div>
+        <div class="ovladani" aria-label="Ovládání nabídky">
+          <button data-k="ArrowLeft" title="Předchozí kategorie">◀</button>
+          <button data-k="ArrowUp" title="Nahoru">▲</button>
+          <button data-k="ArrowDown" title="Dolů">▼</button>
+          <button data-k="ArrowRight" title="Další kategorie">▶</button>
+          <button data-k="Enter" class="enter" title="Podrobnosti">Enter ⏎</button>
+        </div>
+      </div>
+      <article class="detail" id="detail" aria-live="polite">
+        <p class="stitek" id="d-kat"></p>
+        <h3 id="d-nazev"></h3>
+        <p class="popis" id="d-popis"></p>
+        <dl>
+          <dt>Soubor</dt><dd id="d-soubor"></dd>
+          <dt>Velikost</dt><dd id="d-velikost"></dd>
+          <dt id="d-data-t">Data</dt><dd id="d-data"></dd>
+        </dl>
+        <div class="akce">
+          <a class="tlacitko hlavni" id="d-zip" href="#">Stáhnout aplikaci</a>
+          <a class="tlacitko" id="d-zdroj" href="#">Zdroj na GitHubu</a>
+        </div>
+        <p class="pozn mala">Zip aplikace obsahuje adresář <code>MENU</code> se
+          stejnou strukturou jako karta. Rozbalte ho do kořene karty a aplikace
+          přibude do nabídky.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="pouziti" class="obal sloupce">
+    <div>
+      <h2>K čemu to je</h2>
+      <p><strong>OndraSD</strong> je modul, který k Ondře připojí SD kartu přes
+        sériovou linku. S ROM <strong>Ondra+</strong> umí Ondra po zapnutí sama
+        nahrát z karty program <code>_BOOT.BIN</code>. Ten spustí nabídku
+        <code>_MENU.BIN</code>: programy z adresáře <code>MENU</code> rozdělené
+        do kategorií, s popisem a, má-li modul hodiny, s datem a časem.</p>
+      <p>Tento projekt sestavuje celý obsah karty: boot, nabídku, správce
+        souborů OndraFM a všechny aplikace. Nová verze vzniká automaticky po
+        každé změně, takže stažená karta je vždy aktuální.</p>
+    </div>
+    <div>
+      <h2>Jak kartu použít</h2>
+      <ol class="kroky">
+        <li><strong>Stáhněte</strong> <a id="odkaz-zip2" href="#">OndraSD_Boot.zip</a>.</li>
+        <li>SD kartu naformátujte na <strong>FAT32</strong>. Jiný souborový
+          systém firmware modulu nepřečte.</li>
+        <li>Obsah zipu rozbalte do <strong>kořene</strong> karty, ne do
+          podsložky.</li>
+        <li>Kartu vložte do modulu OndraSD a zapněte Ondru s ROM
+          <strong>Ondra+ v2.0</strong> nebo novější. Po chvíli se objeví
+          nabídka.</li>
+      </ol>
+      <p><strong>Ovládání:</strong> šipky nahoru a dolů vybírají program, vlevo
+        a vpravo přepínají kategorie, Enter nebo mezera (FIRE) program spustí.
+        Mezera při zapnutí boot přeskočí a ukáže nabídku ROM, „Zavést ze sítě“
+        a OndraFM fungují jako dřív.</p>
+      <p>Při načítání z karty je obraz tmavý, odezvou jsou diody Ondry, které
+        se při každém čtení prohodí.</p>
+    </div>
+  </section>
+
+  <section id="seznam" class="obal">
+    <div class="seznam-hlava">
+      <h2>Seznam aplikací</h2>
+      <input type="search" id="hledat" placeholder="Hledat název nebo popis…" aria-label="Hledat aplikaci">
+    </div>
+    <div id="tabulky"></div>
+  </section>
+
+  <section id="pridat" class="obal">
+    <h2>Přidejte svou aplikaci</h2>
+    <p>Aplikace se přidávají pull requestem na GitHubu: složka s programem
+      a krátkým popisem v <code>apps/</code>. Kontrola v pull requestu ukáže,
+      jak bude aplikace v nabídce vypadat, a po sloučení se karta sama znovu
+      sestaví a vydá. Postup a pravidla jsou v
+      <a id="odkaz-contrib" href="#">CONTRIBUTING.md</a>.</p>
+  </section>
+</main>
+
+<footer class="pata">
+  <div class="obal">
+    <p>Boot, nabídka a nástroje: Jan Heřman (72ka), licence MIT. OndraFM a
+      zavaděče: Martin1, Milan Ptáček. Aplikace patří svým autorům a jsou tu
+      s jejich svolením.</p>
+    <p id="verze-stranky"></p>
+  </div>
+</footer>
+
+<script src="font.js"></script>
+<script src="data.js"></script>
+<script src="ondra.js"></script>
+<script src="stranka.js"></script>
+</body>
+</html>

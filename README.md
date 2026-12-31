@@ -4,6 +4,10 @@ Kompletní obsah SD karty pro modul **OndraSD** k počítači **Tesla Ondra**:
 spouštění z karty hned po zapnutí, nabídka programů rozdělená do kategorií
 a sbírka her, programů, dem a diskmagů s popisy.
 
+**Web: [72ka.github.io/OndraSD_Boot](https://72ka.github.io/OndraSD_Boot/)**:
+aktuální seznam aplikací, nabídka k procházení stejně jako na Ondře, návod
+a stažení karty i jednotlivých aplikací.
+
 ## Stažení
 
 Nejnovější karta: **[OndraSD_Boot.zip](../../releases/latest/download/OndraSD_Boot.zip)**
@@ -70,8 +74,9 @@ ke stažení.
 | `apps/` | aplikace po kategoriích, jedna složka = jedna aplikace |
 | `boot/` | zdrojové texty `_BOOT.BIN` a `_MENU.BIN` (Z80, sjasmplus), viz [boot/README.md](boot/README.md) |
 | `card/` | soubory, které jdou na kartu beze změny (zavaděče, OndraFM) |
-| `tools/` | `karta.py` (kontrola a sestavení karty), převod textů do kódování ROM |
-| `.github/` | GitHub Actions: kontrola pull requestů a vydání karty |
+| `tools/` | `karta.py` (kontrola a sestavení karty, web), převod textů do kódování ROM |
+| `web/` | stránka pro GitHub Pages: náhled nabídky fontem ROM Ondry, seznam, návod |
+| `.github/` | GitHub Actions: kontrola pull requestů, vydání karty, web |
 
 ## Sestavení u sebe
 
@@ -84,6 +89,9 @@ SJASM=/cesta/k/sjasmplus ./build.sh
 
 Výsledek: `build/karta/` (kořen karty) a `build/OndraSD_Boot.zip`.
 Samotná kontrola aplikací bez překladu: `python3 tools/karta.py kontrola`.
+
+Web: `python3 tools/karta.py web --vystup build/web` a otevřít
+`build/web/index.html` v prohlížeči (funguje i bez serveru).
 
 ## Autoři
 
