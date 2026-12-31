@@ -17,7 +17,7 @@ balení) se postará GitHub Actions.
 Kontrola v pull requestu ukáže chyby a v souhrnu běhu („Summary“) tabulku, jak
 bude aplikace v nabídce vypadat, včetně zalomení popisu v panelu INFO.
 V artefaktu **OndraSD_Boot-nahled** je celý obsah karty k vyzkoušení
-(v emulátoru JOndra s OndraSD nebo na skutečné Ondře).
+(v emulátoru JOndra s OndraSD nebo na skutečném Ondrovi).
 
 V artefaktu **web-nahled** je stránka s nabídkou, jak ji uvidí návštěvníci
 webu (otevřete `index.html`).

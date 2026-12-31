@@ -11,4 +11,4 @@ sestavit bez překladu ROM:
 | `vili_sym.inc` | `build/vili_sym.inc`: adresy ROM ViLi, vygenerované z překladu ROM |
 
 Je potřeba je obnovit, jen když se v ROM změní adresy ViLi nebo tyto
-definice. Pak znovu přeložit a ověřit boot na skutečné Ondře.
+definice. Pak znovu přeložit a ověřit boot na skutečném Ondrovi.

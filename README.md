@@ -5,7 +5,7 @@ spouštění z karty hned po zapnutí, nabídka programů rozdělená do kategor
 a sbírka her, programů, dem a diskmagů s popisy.
 
 **Web: [72ka.github.io/OndraSD_Boot](https://72ka.github.io/OndraSD_Boot/)**:
-aktuální seznam aplikací, nabídka k procházení stejně jako na Ondře, návod
+aktuální seznam aplikací, nabídka k procházení stejně jako na Ondrovi, návod
 a stažení karty i jednotlivých aplikací.
 
 ## Stažení
