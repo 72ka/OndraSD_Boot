@@ -90,3 +90,9 @@ Samotná kontrola aplikací bez překladu: `python3 tools/karta.py kontrola`.
 Boot a nabídka: Jan Heřman (72ka). OndraFM a zavaděče: Martin1, Milan Ptáček.
 Aplikace jsou na kartě se svolením svých autorů, uvedených v popisu každé
 aplikace.
+
+## Licence
+
+Boot, nabídka a nástroje (`boot/`, `tools/`, `build.sh`, `.github/`) jsou pod
+licencí [MIT](LICENSE). Aplikace v `apps/` a soubory v `card/` patří svým
+autorům a jsou tu s jejich svolením; licence MIT se na ně nevztahuje.
