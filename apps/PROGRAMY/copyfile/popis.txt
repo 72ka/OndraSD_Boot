@@ -1,0 +1,4 @@
+Copy-File
+Kopírování souborů z kazety na kazetu: Load, Save, Verify.
+
+ViLiSoft 1986

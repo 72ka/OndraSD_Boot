@@ -1,0 +1,5 @@
+Snake Escape
+Logická hra: dostaň hada z bludiště.
+
+Nápad: T. Tuovinen
+UB880D 2017

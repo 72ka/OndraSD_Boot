@@ -1,0 +1,4 @@
+SSM Word
+Textový editor s ovládáním jako WordStar. Tisk na BT100 a Centronics.
+
+Jan Heřman 2026

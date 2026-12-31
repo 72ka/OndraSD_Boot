@@ -1,0 +1,36 @@
+# Texty _BOOT.BIN a _MENU.BIN (UTF-8, převádí tools/texty.py do kódování ROM)
+# {CC_...} = řídicí kód ROM, {číslo} = bajt
+t_chybi_menu={CC_COLUMN}{2}Na kartě chybí soubor _MENU.BIN
+t_chyba_sd={CC_COLUMN}{2}Chyba spojení s modulem OndraSD
+t_bez_adresare={CC_COLUMN}{2}Na kartě chybí adresář MENU
+t_prazdny={CC_COLUMN}{2}Adresář MENU je prázdný (žádný BIN)
+t_reset={CC_COLUMN}{2}Nabídka ROM: reset s mezerou
+# nabídka: nápověda (87h-8Bh = šipky a Enter z vlastního generátoru znaků)
+t_napoveda={135}{136} výběr  {139} spustit  {137}{138} kategorie
+t_napoveda1={135}{136} výběr  {139} spustit
+t_hlavni=Hlavní
+t_info= INFO 
+t_soubor=Soubor: 
+t_bez_popisu=(bez popisu)
+# spořič: dny v týdnu (0 = neděle) a měsíce v 2. pádě
+t_den0=neděle
+t_den1=pondělí
+t_den2=úterý
+t_den3=středa
+t_den4=čtvrtek
+t_den5=pátek
+t_den6=sobota
+t_mes1=ledna
+t_mes2=února
+t_mes3=března
+t_mes4=dubna
+t_mes5=května
+t_mes6=června
+t_mes7=července
+t_mes8=srpna
+t_mes9=září
+t_mes10=října
+t_mes11=listopadu
+t_mes12=prosince
+t_sporic=Stiskni klávesu
+t_nacitam=Načítám kartu OndraSD...

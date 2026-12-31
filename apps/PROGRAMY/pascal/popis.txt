@@ -1,0 +1,5 @@
+HiSoft Pascal
+Překladač Pascalu pro Z80, verze 2.2 (1985).
+
+Úpravy: DaJe a ViLi
+602. ZO Svazarmu Praha

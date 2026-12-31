@@ -1,0 +1,4 @@
+Karel
+Výukový programovací jazyk: robot Karel ve městě.
+
+Tomáš Bartovský

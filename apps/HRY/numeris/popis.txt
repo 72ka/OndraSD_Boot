@@ -1,0 +1,2 @@
+Numeris
+Padající čísla: každé má být součtem nebo rozdílem dvou předchozích.

@@ -1,0 +1,4 @@
+Správce souborů
+OndraFM: procházení karty OndraSD, spouštění programů BIN a TAP.
+
+Autor: Martin1, Milan Ptáček

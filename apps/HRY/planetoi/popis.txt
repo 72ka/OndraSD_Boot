@@ -1,0 +1,5 @@
+Planetoids
+Střílej planetky a nepřátelské lodě, jako v Asteroids.
+
+Psion 1982
+Ondra: Vít Libovický

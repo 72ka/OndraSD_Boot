@@ -1,0 +1,74 @@
+# Vydání karty po každé změně v main (sloučený pull request): sestaví zip
+# a vytvoří GitHub Release se značkou podle data (2026.12.31, 2026.12.31.2…).
+# Odkaz releases/latest/download/OndraSD_Boot.zip ukazuje vždy na nejnovější.
+name: Vydání
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - 'boot/**'
+      - 'card/**'
+      - 'tools/**'
+      - 'build.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# vydání jdou za sebou, dvě rychle sloučené změny se nepoperou o značku
+concurrency:
+  group: vydani
+  cancel-in-progress: false
+
+jobs:
+  vydani:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # značky předchozích vydání pro seznam změn
+
+      - uses: ./.github/actions/sjasmplus
+
+      - name: Kontrola a sestavení karty
+        run: SOUHRN="$GITHUB_STEP_SUMMARY" ./build.sh
+
+      - name: Značka a poznámky k vydání
+        id: znacka
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zaklad=$(date -u +%Y.%m.%d)
+          znacka=$zaklad
+          n=2
+          while git rev-parse -q --verify "refs/tags/$znacka" > /dev/null; do
+            znacka="$zaklad.$n"
+            n=$((n + 1))
+          done
+          posledni=$(git describe --tags --abbrev=0 2> /dev/null || true)
+          pr=$(gh pr list --state merged --search "$GITHUB_SHA" --json number,title \
+               --jq '.[0] | "#\(.number) \(.title)"' 2> /dev/null || true)
+          {
+            echo "Kompletní obsah SD karty OndraSD Boot."
+            echo "Zip rozbalte do kořene karty FAT32."
+            echo
+            if [ -n "$pr" ]; then echo "Pull request: $pr"; echo; fi
+            if [ -n "$posledni" ]; then
+              python3 tools/karta.py zmeny --od "$posledni"
+            else
+              echo "První vydání."
+            fi
+          } > build/poznamky.md
+          cat build/poznamky.md
+          echo "znacka=$znacka" >> "$GITHUB_OUTPUT"
+
+      - name: Vydání
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.znacka.outputs.znacka }}" build/OndraSD_Boot.zip \
+            --target "$GITHUB_SHA" \
+            --title "Karta OndraSD ${{ steps.znacka.outputs.znacka }}" \
+            --notes-file build/poznamky.md

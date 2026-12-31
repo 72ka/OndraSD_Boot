@@ -1,0 +1,28 @@
+name: sjasmplus
+description: Přeloží sjasmplus ze zdrojů (pevná verze, výsledek v cache) a nastaví proměnnou SJASM.
+inputs:
+  verze:
+    description: Značka sjasmplus na GitHubu
+    default: v1.24.0
+runs:
+  using: composite
+  steps:
+    - name: Cache sjasmplus
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: ~/.sjasmplus
+        key: sjasmplus-${{ inputs.verze }}-${{ runner.os }}
+    - name: Překlad sjasmplus
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        git clone --quiet --depth 1 -b "${{ inputs.verze }}" https://github.com/z00m128/sjasmplus "$RUNNER_TEMP/sjasmplus"
+        make -C "$RUNNER_TEMP/sjasmplus" -j"$(nproc)" USE_LUA=0 > /dev/null
+        mkdir -p ~/.sjasmplus
+        cp "$RUNNER_TEMP/sjasmplus/sjasmplus" ~/.sjasmplus/
+    - name: Nastavení SJASM
+      shell: bash
+      run: |
+        echo "SJASM=$HOME/.sjasmplus/sjasmplus" >> "$GITHUB_ENV"
+        "$HOME/.sjasmplus/sjasmplus" --version | head -1

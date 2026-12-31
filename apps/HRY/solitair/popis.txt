@@ -1,0 +1,4 @@
+Solitaire
+Hlavolam s kuličkami: přeskakuj, dokud nezbude jediná.
+
+UB880D 2016

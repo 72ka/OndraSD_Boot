@@ -1,0 +1,5 @@
+TOOP
+Hra z Commodore 64 inspirovaná hrou QOP.
+
+Haplo, Marukpa
+Ondra: Jan Heřman

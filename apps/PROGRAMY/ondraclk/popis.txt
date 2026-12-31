@@ -1,0 +1,6 @@
+Nastavení hodin
+Čtení a nastavení hodin RTC v modulu OndraSD.
+
+Šipky: změna
+L: zápis do RTC
+X: konec
