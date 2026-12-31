@@ -19,6 +19,7 @@ $('odkaz-repo').href = repoUrl;
 $('odkaz-zip').href = zipUrl;
 $('odkaz-zip2').href = zipUrl;
 $('odkaz-contrib').href = repoUrl + '/blob/main/CONTRIBUTING.md';
+$('odkaz-issues').href = repoUrl + '/issues';
 {
   const pocet = KARTA.kategorie.reduce((s, k) => s + k.aplikace.length, 0);
   let t = pocetSlovem(pocet, 'aplikace', 'aplikace', 'aplikací') + ' v ' +

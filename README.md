@@ -96,11 +96,14 @@ Web: `python3 tools/karta.py web --vystup build/web` a otevřít
 ## Autoři
 
 Boot a nabídka: Jan Heřman (72ka). OndraFM a zavaděče: Martin1, Milan Ptáček.
-Aplikace jsou na kartě se svolením svých autorů, uvedených v popisu každé
-aplikace.
+Autoři aplikací jsou uvedeni v popisu každé aplikace.
+
+Na kartě jsou hry a programy, které jsou veřejně ke stažení. Pokud jste
+autorem a nelíbí se vám, že tu vaše aplikace je, napište nám (třeba přes
+[Issues](../../issues)) a aplikaci z karty odstraníme.
 
 ## Licence
 
 Boot, nabídka a nástroje (`boot/`, `tools/`, `build.sh`, `.github/`) jsou pod
 licencí [MIT](LICENSE). Aplikace v `apps/` a soubory v `card/` patří svým
-autorům a jsou tu s jejich svolením; licence MIT se na ně nevztahuje.
+autorům, licence MIT se na ně nevztahuje.

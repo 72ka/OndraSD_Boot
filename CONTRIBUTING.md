@@ -102,5 +102,5 @@ Nabídka zvládne nejvýš 16 kategorií a 100 programů dohromady.
 
 ## Licence
 
-Pull requestem potvrzujete, že máte právo aplikaci šířit (jste autor, nebo
-máte svolení autora) a že ji smíme zařadit na kartu.
+Posílejte aplikace, které jsou veřejně ke stažení, nebo jejichž jste autor.
+Pokud by autor nesouhlasil s tím, že je jeho aplikace na kartě, odstraníme ji.
