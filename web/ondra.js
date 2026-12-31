@@ -57,8 +57,8 @@ class Obrazovka {
     this.img = this.ctx.createImageData(320, 256);
     this.kod = new Uint16Array(SL * RA).fill(32);
     this.inv = new Uint8Array(SL * RA);
-    this.inkoust = [24, 24, 24];        // barvy jako JOndra: tmavý text na světlém
-    this.papir = [236, 236, 228];
+    this.inkoust = [218, 222, 226];     // světle šedé písmo na černé jako obrazovka Ondry
+    this.papir = [0, 0, 0];
   }
   zn(r, s, ch, inv) {
     if (r < 0 || r >= RA || s < 0 || s >= SL) return;

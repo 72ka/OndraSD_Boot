@@ -1,26 +1,16 @@
 :root {
-  --pozadi: #f6f5f1;
-  --plocha: #ffffff;
-  --text: #1d1d1b;
-  --tlumeny: #5d5b55;
-  --cara: #dcd9d0;
-  --akcent: #b3261e;        /* červená Tesla */
+  color-scheme: dark;
+  --pozadi: #000000;
+  --plocha: #0b1220;        /* karty a panely: černá do modra */
+  --plocha2: #111b2e;
+  --text: #f3f6fb;
+  --tlumeny: #9fb0c8;
+  --cara: #1e2c44;
+  --akcent: #3d9bff;        /* modrá */
+  --akcent-tmavy: #1f6feb;
   --akcent-text: #ffffff;
-  --monitor: #2b2a28;
-  --stin: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .06);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --pozadi: #161615;
-    --plocha: #211f1e;
-    --text: #ecebe6;
-    --tlumeny: #a9a69d;
-    --cara: #3a3835;
-    --akcent: #e0574d;
-    --akcent-text: #161615;
-    --monitor: #0d0d0c;
-    --stin: none;
-  }
+  --monitor: #161a21;
+  --stin: 0 0 0 1px #1e2c44, 0 8px 30px rgba(20, 70, 160, .18);
 }
 
 * { box-sizing: border-box; }
@@ -32,7 +22,7 @@ body {
   font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 a { color: var(--akcent); }
-code { font-size: .92em; background: var(--cara); padding: .05em .3em; border-radius: 3px; }
+code { font-size: .92em; background: var(--plocha2); color: #cfe3ff; padding: .05em .3em; border-radius: 3px; }
 h1, h2, h3 { line-height: 1.25; }
 h2 { font-size: 1.5rem; margin: 0 0 .6em; }
 
@@ -45,6 +35,7 @@ main section.obal { padding-left: 16px; padding-right: 16px; }
 .hlavicka-obsah { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; flex-wrap: wrap; }
 .logo { font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; letter-spacing: .01em; }
 .logo::before { content: "▌"; color: var(--akcent); margin-right: .3em; }
+.hlavicka { background: rgba(0, 0, 0, .88); backdrop-filter: blur(6px); }
 nav { display: flex; gap: 18px; flex-wrap: wrap; }
 nav a { color: var(--tlumeny); text-decoration: none; font-size: .95rem; }
 nav a:hover { color: var(--text); }
@@ -63,15 +54,15 @@ nav a:hover { color: var(--text); }
   border: 1px solid var(--cara); background: var(--plocha);
   color: var(--text); text-decoration: none; font-weight: 600;
 }
-.tlacitko:hover { border-color: var(--tlumeny); }
-.tlacitko.hlavni { background: var(--akcent); border-color: var(--akcent); color: var(--akcent-text); }
+.tlacitko:hover { border-color: var(--akcent); color: #ffffff; }
+.tlacitko.hlavni { background: var(--akcent-tmavy); border-color: var(--akcent-tmavy); color: var(--akcent-text); }
 .tlacitko.hlavni:hover { filter: brightness(1.08); }
 
 /* prohlížeč */
 .prohlizec { display: grid; grid-template-columns: minmax(0, 676px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .monitor {
   background: var(--monitor); border-radius: 18px; padding: 18px;
-  box-shadow: var(--stin);
+  border: 1px solid #2a3240; box-shadow: 0 10px 40px rgba(20, 70, 160, .22);
 }
 #obrazovka {
   display: block; width: 100%; height: auto; aspect-ratio: 320 / 256;
@@ -84,7 +75,8 @@ nav a:hover { color: var(--text); }
   min-width: 48px; height: 44px; font-size: 1.05rem; border-radius: 8px;
   border: 1px solid var(--cara); background: var(--plocha); color: var(--text); cursor: pointer;
 }
-.ovladani button:hover { border-color: var(--tlumeny); }
+.ovladani button:hover { border-color: var(--akcent); }
+.ovladani button:active { background: var(--akcent-tmavy); }
 .ovladani .enter { padding: 0 16px; font-weight: 600; }
 
 .detail {
@@ -94,6 +86,7 @@ nav a:hover { color: var(--text); }
 .detail.zvyraznit { box-shadow: 0 0 0 3px var(--akcent); }
 .detail h3 { font-size: 1.45rem; margin: .1em 0 .4em; overflow-wrap: anywhere; }
 .stitek { display: inline-block; margin: 0; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--akcent); }
+a:hover { color: #8cc4ff; }
 .popis { white-space: pre-line; margin: 0 0 1em; }
 .detail dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0 0 1.2em; font-size: .95rem; }
 .detail dt { color: var(--tlumeny); }
@@ -117,7 +110,7 @@ table { width: 100%; border-collapse: collapse; background: var(--plocha); borde
 th, td { text-align: left; padding: .5em .8em; border-bottom: 1px solid var(--cara); vertical-align: top; font-size: .95rem; }
 th { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tlumeny); font-weight: 600; }
 tbody tr { cursor: pointer; }
-tbody tr:hover { background: var(--pozadi); }
+tbody tr:hover { background: var(--plocha2); }
 tbody tr:last-child td { border-bottom: 0; }
 td.soubor { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .88rem; white-space: nowrap; }
 td.popis-bunka { color: var(--tlumeny); }
